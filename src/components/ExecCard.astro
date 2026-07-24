@@ -1,0 +1,89 @@
+---
+import type { Exec } from '../data/exec';
+import Placeholder from './Placeholder.astro';
+interface Props {
+  exec: Exec;
+}
+const { exec } = Astro.props;
+---
+
+<article class="exec-card reveal">
+  <div class="exec-card__photo">
+    {
+      exec.photo ? (
+        <img src={exec.photo} alt={exec.name} loading="lazy" width="400" height="500" />
+      ) : (
+        <Placeholder label="Add headshot" ratio="4 / 5" />
+      )
+    }
+  </div>
+
+  <div class="exec-card__body">
+    <h3 class="exec-card__name serif">{exec.name}</h3>
+    <p class="exec-card__role">{exec.role}</p>
+    <p class="exec-card__line">{exec.year}, {exec.hometown}</p>
+    <p class="exec-card__line">Favorite Artists: {exec.artists.join(', ')}</p>
+
+    <p class="exec-card__bio">{exec.bio}</p>
+  </div>
+</article>
+
+<style>
+  .exec-card {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 1.3rem;
+    padding: 1.4rem;
+    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--hairline);
+  }
+  .exec-card__photo {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .exec-card__photo img,
+  .exec-card__photo :global(.ph) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transform: scale(1.7);
+    transform-origin: 50% 30%;
+  }
+  .exec-card__name {
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .exec-card__role {
+    font-weight: 700;
+    color: var(--light-purple);
+    margin-top: 0.2rem;
+  }
+  .exec-card__line {
+    color: var(--ink-dim);
+    font-size: var(--step--1);
+    margin-top: 0.3rem;
+  }
+  .exec-card__bio {
+    color: var(--ink-soft);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    max-width: none;
+    margin-top: 0.9rem;
+  }
+
+  @media (max-width: 640px) {
+    .exec-card {
+      grid-template-columns: 92px 1fr;
+      gap: 1rem;
+      padding: 1.1rem;
+    }
+    .exec-card__bio {
+      font-size: var(--step--1);
+    }
+  }
+</style>

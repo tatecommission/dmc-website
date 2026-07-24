@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  align?: 'left' | 'center';
+}
+const { title, align = 'left' } = Astro.props;
+---
+
+<div class="sh" class:list={[align]}>
+  <h2 class="sh__title display reveal">{title}</h2>
+  <slot />
+</div>
+
+<style>
+  .sh {
+    margin-bottom: var(--space-md);
+  }
+  .sh.center {
+    text-align: center;
+    margin-inline: auto;
+  }
+  .sh__title {
+    font-size: var(--step-3);
+    color: var(--cream);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+  }
+  .sh :global(.sh__sub) {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: var(--step-1);
+  }
+  .sh.center :global(.sh__sub) {
+    margin-inline: auto;
+  }
+</style>

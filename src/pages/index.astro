@@ -1,9 +1,249 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StringDivider from '../components/StringDivider.astro';
+import { socials } from '../data/site';
+
+const instagram = socials.find((s) => s.icon === 'instagram');
 ---
 
-<Layout title="Duke Music Collective">
-  <main>
-    <h1>Duke Music Collective</h1>
-  </main>
-</Layout>
+<BaseLayout>
+  <Hero />
+
+  <!-- ===================== ABOUT / MISSION ===================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 class="about-title display reveal">
+            We put live music back on Duke&rsquo;s campus.
+          </h2>
+          <div class="about-body reveal">
+            <p>
+              DMC exists to put more live music on campus and to make it easy for any students to
+              be part of it. Play, sing, produce, run sound, or just show up. There&rsquo;s a
+              place for you here.
+            </p>
+            <p>
+              DMC aims to expand access to both live music and professional networking opportunities at Duke,
+            without requiring huge time commitments or auditions.
+            </p>
+          </div>
+          <blockquote class="mission serif reveal">
+            
+            We&rsquo;re building a
+            casual music community and new social scene centered on music but open to everyone.
+            <cite>Our mission</cite>
+          </blockquote>
+        </div>
+
+        <div class="about-media reveal">
+          <div class="about-photo about-photo--tall duo">
+            <img src="/images/festival_pics/purple-guitarist.png" alt="" loading="lazy" />
+          </div>
+          <div class="about-photo about-photo--wide duo">
+            <img src="/images/festival_pics/crowd-from-behind.png" alt="" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StringDivider />
+
+  <!-- ===================== DUKE MUSIC DAY TEASER ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="feature glass reveal">
+        <div class="feature__text">
+          <h2 class="feature__title display">Duke Music Day</h2>
+          <p class="feature__sub">
+            A full day of student-run live music. Multiple acts, one campus, free for
+            everyone. Lineup and details are coming together now.
+          </p>
+          <a href="/duke-music-day/" class="btn">See what&rsquo;s coming</a>
+        </div>
+        <div class="feature__media duo">
+          <img src="/images/festival_pics/purple-singer.png" alt="" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTAGRAM SHOUTOUT ===================== -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="ig-banner duo reveal">
+        <img src="/images/festival_pics/orange-purple-guitarist.png" alt="" loading="lazy" />
+        <div class="ig-banner__content">
+          <h2 class="ig-banner__title display">Follow along on Instagram</h2>
+          <p class="ig-banner__sub">Show announcements and updates from DMC.</p>
+          {instagram && (
+            <a href={instagram.href} class="btn" target="_blank" rel="noopener noreferrer">
+              {instagram.handle}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  .about-title {
+    font-size: var(--step-3);
+    color: var(--cream);
+    margin: 0.6rem 0 1.5rem;
+    max-width: 18ch;
+  }
+  .about-body p + p {
+    margin-top: 1rem;
+  }
+  .about-body p {
+    color: var(--ink-soft);
+    font-size: var(--step-1);
+  }
+  .mission {
+    margin-top: 2rem;
+    padding: 1.5rem 1.75rem;
+    font-size: var(--step-2);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--cream);
+    border-left: 3px solid var(--light-purple);
+    background: linear-gradient(90deg, rgba(183, 161, 200, 0.12), transparent);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+  }
+  .mission cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: var(--step-0);
+    font-style: normal;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--light-purple);
+  }
+  .about-stat {
+    margin-top: 1.25rem;
+    color: var(--ink-dim);
+    font-size: var(--step--1);
+  }
+  .about-media {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+  .about-photo {
+    border-radius: var(--r-lg);
+    border: 1px solid var(--hairline);
+  }
+  .about-photo img {
+    object-fit: cover;
+  }
+  .about-photo--tall {
+    grid-row: span 2;
+    aspect-ratio: 3 / 4;
+    transform: rotate(-2deg);
+  }
+  .about-photo--tall img {
+    height: 100%;
+  }
+  .about-photo--wide {
+    aspect-ratio: 4 / 3;
+    transform: rotate(2deg);
+  }
+  .about-photo--wide img {
+    height: 100%;
+  }
+
+  /* Feature / festival teaser */
+  .feature {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: var(--space-md);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .feature__title {
+    font-size: var(--step-4);
+    color: var(--cream);
+    margin: 1rem 0;
+    line-height: 0.9;
+  }
+  .feature__sub {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    margin-bottom: 1.75rem;
+    max-width: 44ch;
+  }
+  .feature__media {
+    max-width: 320px;
+    margin-inline: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--hairline);
+    transform: rotate(2.5deg);
+  }
+  .feature__media img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ig-banner {
+    position: relative;
+    min-height: 320px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .ig-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ig-banner__content {
+    position: relative;
+    z-index: 1;
+    max-width: 32rem;
+    padding: 2rem;
+  }
+  .ig-banner__title {
+    font-size: var(--step-3);
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  .ig-banner__sub {
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid,
+    .feature {
+      grid-template-columns: 1fr;
+    }
+    .about-media {
+      order: -1;
+    }
+    .feature__media {
+      grid-row: 1;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StringDivider from '../components/StringDivider.astro';
+---
+
+<BaseLayout title="Thanks" description="Thanks for signing up with the Duke Music Collective.">
+  <section class="section thanks">
+    <div class="container text-center">
+      <h1 class="thanks__title display">You&rsquo;re on the list.</h1>
+      <p class="thanks__sub">
+        We&rsquo;ll be in touch with details as soon as they&rsquo;re confirmed.
+      </p>
+      <StringDivider />
+      <div class="thanks__cta">
+        <a href="/" class="btn">Back to home</a>
+        <a href="/events/" class="btn btn--ghost">See events</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    min-height: 60vh;
+    display: grid;
+    place-items: center;
+  }
+  .thanks__title {
+    font-size: var(--step-4);
+    color: var(--cream);
+    margin: 0.75rem 0 1rem;
+  }
+  .thanks__sub {
+    max-width: 52ch;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-size: var(--step-1);
+  }
+  .thanks__cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+</style>

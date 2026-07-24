@@ -1,0 +1,91 @@
+---
+import { socials } from '../data/site';
+interface Props {
+  variant?: 'row' | 'grid';
+}
+const { variant = 'row' } = Astro.props;
+
+// Inline SVG icon set (currentColor). Keyed by the `icon` field in site.ts.
+const icons: Record<string, string> = {
+  instagram: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>`,
+};
+---
+
+<ul class="socials" class:list={[variant]}>
+  {
+    socials.map((s) => (
+      <li>
+        <a
+          href={s.href}
+          class="social"
+          target={s.href.startsWith('http') ? '_blank' : undefined}
+          rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          aria-label={`${s.label} \u2014 ${s.handle}`}
+        >
+          <span class="social__icon" set:html={icons[s.icon]} />
+          <span class="social__meta">
+            <span class="social__label">{s.label}</span>
+            <span class="social__handle">{s.handle}</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .socials {
+    list-style: none;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .socials.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: var(--r-pill);
+    border: 1px solid rgba(243, 238, 230, 0.2);
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .socials.grid .social {
+    border-radius: var(--r-md);
+  }
+  .social:hover {
+    border-color: var(--light-purple);
+    background: rgba(183, 161, 200, 0.1);
+  }
+  .social__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 50%;
+    color: var(--cream);
+    background: var(--mid-purple);
+  }
+  .social__icon :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .social__meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .social__label {
+    font-weight: 800;
+    font-size: var(--step-0);
+  }
+  .social__handle {
+    font-size: var(--step--1);
+    color: var(--ink-dim);
+  }
+</style>

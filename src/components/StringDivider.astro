@@ -1,0 +1,52 @@
+---
+// The flowing "guitar string" lines from the DMC logo, reused as a
+// section divider. Purely decorative.
+const { flip = false } = Astro.props;
+---
+
+<div class="strings-wrap" class:list={[{ flip }]} aria-hidden="true">
+  <svg
+    class="strings"
+    viewBox="0 0 1200 90"
+    preserveAspectRatio="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path class="s s1" d="M0,20 C300,20 500,70 1200,44" />
+    <path class="s s2" d="M0,34 C300,34 500,80 1200,56" />
+    <path class="s s3" d="M0,48 C300,48 500,88 1200,68" />
+    <path class="s s4" d="M0,62 C300,62 500,96 1200,80" />
+    <circle class="string-dot" cx="1188" cy="44" r="4" />
+    <circle class="string-dot" cx="1188" cy="56" r="4" />
+    <circle class="string-dot" cx="1188" cy="68" r="4" />
+    <circle class="string-dot" cx="1188" cy="80" r="4" />
+  </svg>
+</div>
+
+<style>
+  .strings-wrap {
+    width: 100%;
+    line-height: 0;
+    margin-block: var(--space-md);
+  }
+  .strings-wrap.flip {
+    transform: scaleX(-1);
+  }
+  .s {
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .s {
+      stroke-dashoffset: 1600;
+      animation: draw 2.6s ease forwards;
+    }
+    .s2 { animation-delay: 0.12s; }
+    .s3 { animation-delay: 0.24s; }
+    .s4 { animation-delay: 0.36s; }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

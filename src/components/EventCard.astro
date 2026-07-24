@@ -1,0 +1,83 @@
+---
+import type { DMCEvent } from '../data/events';
+import Placeholder from './Placeholder.astro';
+interface Props {
+  event: DMCEvent;
+}
+const { event } = Astro.props;
+---
+
+<article class="event-card reveal">
+  <div class="event-card__media duo">
+    {
+      event.photo ? (
+        <img src={event.photo} alt="" loading="lazy" width="800" height="600" />
+      ) : (
+        <Placeholder label="Add event photo" ratio="16 / 10" />
+      )
+    }
+  </div>
+  <div class="event-card__body">
+    <p class="event-card__meta">
+      <span class="event-card__date">{event.date}</span>
+      <span class="dot">&bull;</span>
+      <span>{event.venue}</span>
+    </p>
+    <h3 class="event-card__title">{event.title}</h3>
+    <p class="event-card__blurb">{event.blurb}</p>
+  </div>
+</article>
+
+<style>
+  .event-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--hairline);
+    transition: transform 0.25s ease;
+  }
+  .event-card:hover {
+    transform: translateY(-4px);
+  }
+  .event-card__media {
+    padding: 12px 12px 0;
+  }
+  .event-card__media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--r-md);
+  }
+  .event-card__body {
+    padding: 1.4rem 1.4rem 1.6rem;
+  }
+  .event-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--light-purple);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .event-card__date {
+    color: var(--gray-purple);
+  }
+  .dot {
+    opacity: 0.5;
+  }
+  .event-card__title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: var(--step-2);
+    margin: 0.4rem 0 0.6rem;
+    color: var(--cream);
+  }
+  .event-card__blurb {
+    color: var(--ink-soft);
+    font-size: var(--step-0);
+  }
+</style>

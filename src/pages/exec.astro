@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ExecCard from '../components/ExecCard.astro';
+import StringDivider from '../components/StringDivider.astro';
+import { execs } from '../data/exec';
+---
+
+<BaseLayout
+  title="Meet the Exec Team"
+  description="Meet the leaders of the Duke Music Collective."
+>
+  <section class="section page-head">
+    <div class="container">
+      <SectionHeading title="Meet the exec team" align="center">
+        <p class="sh__sub">The students who plan and run DMC.</p>
+      </SectionHeading>
+    </div>
+  </section>
+
+  <StringDivider />
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="exec-grid">
+        {execs.map((exec) => <ExecCard exec={exec} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-bottom: 0;
+  }
+  .exec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  @media (max-width: 900px) {
+    .exec-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
