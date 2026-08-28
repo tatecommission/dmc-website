@@ -21,7 +21,12 @@ const { src = '/campus-map/', title = 'Duke Music Day interactive campus map' } 
 
     const resize = () => {
       try {
-        const height = frame.contentDocument?.documentElement?.scrollHeight;
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        // scrollHeight never reports smaller than the iframe's current
+        // height, so release it first or the frame can only ever grow.
+        frame.style.height = '0px';
+        const height = doc.documentElement.scrollHeight;
         if (height) frame.style.height = `${height}px`;
       } catch {
         // Not ready yet; ignore.
@@ -60,14 +65,14 @@ const { src = '/campus-map/', title = 'Duke Music Day interactive campus map' } 
   .campus-map__frame {
     display: block;
     width: 100%;
-    min-height: 1700px;
+    min-height: 460px;
     border: 0;
     border-radius: var(--r-md);
-    background: #f4f0e7;
+    background: var(--bg-deep, #220c3d);
   }
   @media (min-width: 640px) {
     .campus-map__frame {
-      min-height: 1300px;
+      min-height: 560px;
     }
   }
 </style>
