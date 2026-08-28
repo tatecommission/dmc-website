@@ -1,0 +1,73 @@
+---
+interface Props {
+  src?: string;
+  title?: string;
+}
+const { src = '/campus-map/', title = 'Duke Music Day interactive campus map' } = Astro.props;
+---
+
+<div class="campus-map panel">
+  <iframe class="campus-map__frame" src={src} title={title} loading="lazy"></iframe>
+</div>
+
+<script>
+  // The map is a self-contained, same-origin interactive page embedded via
+  // iframe (built separately, kept as-is). We watch its content height and
+  // resize the iframe to match so it never shows its own scrollbar.
+  const frames = document.querySelectorAll<HTMLIFrameElement>('.campus-map__frame');
+
+  frames.forEach((frame) => {
+    let observer: ResizeObserver | undefined;
+
+    const resize = () => {
+      try {
+        const height = frame.contentDocument?.documentElement?.scrollHeight;
+        if (height) frame.style.height = `${height}px`;
+      } catch {
+        // Not ready yet; ignore.
+      }
+    };
+
+    frame.addEventListener('load', () => {
+      resize();
+      try {
+        const doc = frame.contentDocument;
+        if (doc?.documentElement && 'ResizeObserver' in window) {
+          observer?.disconnect();
+          observer = new ResizeObserver(resize);
+          observer.observe(doc.documentElement);
+        }
+      } catch {
+        // ignore
+      }
+      // The map settles into place over its first second (fonts, entrance
+      // animation) — keep re-checking briefly after load.
+      let checks = 0;
+      const interval = window.setInterval(() => {
+        resize();
+        checks += 1;
+        if (checks > 12) window.clearInterval(interval);
+      }, 250);
+    });
+  });
+</script>
+
+<style>
+  .campus-map {
+    padding: clamp(0.6rem, 2vw, 1.1rem);
+    overflow: hidden;
+  }
+  .campus-map__frame {
+    display: block;
+    width: 100%;
+    min-height: 1700px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: #f4f0e7;
+  }
+  @media (min-width: 640px) {
+    .campus-map__frame {
+      min-height: 1300px;
+    }
+  }
+</style>

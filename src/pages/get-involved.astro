@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StringDivider from '../components/StringDivider.astro';
+
+const GROUPME_URL = 'https://groupme.com/join_group/112957698/ozq6r7o4';
+const NEWSLETTER_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSeeRhGFfofqyqH41rDVOPykbGZCP4Py1fhuByBc5l3TuJuPhg/viewform?usp=header';
+---
+
+<BaseLayout
+  title="Get Involved"
+  description="Join the Duke Music Collective: hop in the GroupMe, sign up for the newsletter, and come to an event."
+>
+  <section class="section page-head">
+    <div class="container">
+      <SectionHeading title="Get involved" align="center">
+        <p class="sh__sub">
+          Joining the club is as simple as joining the GroupMe + newsletter and attending 1 DMC
+          event. DMC members span every music group, social affiliation, and experience levels,
+          and that is exactly the point.
+        </p>
+      </SectionHeading>
+    </div>
+  </section>
+
+  <StringDivider />
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="join-grid">
+        <article class="join-card reveal">
+          <span class="tag tag--accent">Step 1</span>
+          <h3 class="join-card__title serif">Join the GroupMe</h3>
+          <p class="join-card__body">
+            Hear about performance opportunities and stay in touch with the rest of the
+            collective.
+          </p>
+          <a href={GROUPME_URL} class="btn" target="_blank" rel="noopener noreferrer">
+            Join the GroupMe
+          </a>
+        </article>
+
+        <article class="join-card reveal">
+          <span class="tag tag--accent">Step 2</span>
+          <h3 class="join-card__title serif">Sign up for the newsletter</h3>
+          <p class="join-card__body">
+            Get event announcements, sign-up links, and everything else DMC straight to your
+            inbox.
+          </p>
+          <a href={NEWSLETTER_URL} class="btn" target="_blank" rel="noopener noreferrer">
+            DMC Newsletter + Interest Form
+          </a>
+        </article>
+
+        <article class="join-card reveal">
+          <span class="tag tag--accent">Step 3</span>
+          <h3 class="join-card__title serif">Come to an event</h3>
+          <p class="join-card__body">
+            DMC welcomes anyone on campus who performs or enjoys music. No auditions, no skill
+            required, no tickets. Show out!
+          </p>
+          <a href="/events/" class="btn">See upcoming events</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-bottom: 0;
+  }
+  .join-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .join-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.75rem;
+    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--hairline);
+    transition: transform 0.25s ease;
+  }
+  .join-card:hover {
+    transform: translateY(-4px);
+  }
+  .join-card__title {
+    font-size: var(--step-2);
+    font-weight: 500;
+    color: var(--cream);
+  }
+  .join-card__body {
+    color: var(--ink-soft);
+  }
+  .join-card .btn {
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .join-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

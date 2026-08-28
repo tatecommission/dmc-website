@@ -20,7 +20,7 @@ const icons: Record<string, string> = {
           class="social"
           target={s.href.startsWith('http') ? '_blank' : undefined}
           rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-          aria-label={`${s.label} \u2014 ${s.handle}`}
+          aria-label={`${s.label}: ${s.handle}`}
         >
           <span class="social__icon" set:html={icons[s.icon]} />
           <span class="social__meta">
